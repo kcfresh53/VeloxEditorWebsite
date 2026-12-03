@@ -1,187 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation · Velox Editor</title>
-<meta name="description" content="Velox Editor documentation: installation and FFmpeg setup, getting started, a full feature reference, keyboard shortcuts, and scriptable clips." />
-<meta name="theme-color" content="#0a0d13" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="apple-touch-icon" href="favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<style>
-:root{--bg:#0a0d13;--bg-2:#0d1119;--panel:#12161f;--panel-2:#161b26;--line:#1e2531;--line-2:#2a3342;--text:#e8eef6;--muted:#8a97a8;--muted-2:#5f6b7c;--cyan:#45c8ef;--cyan-bright:#6dd6f5;--cyan-deep:#2aa3d4;--violet:#7c6cf0;--violet-bright:#9d8dff;--green:#4ade80;--amber:#f5c451;--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-::selection{background:rgba(69,200,239,.28)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 80% -5%,rgba(124,108,240,.14),transparent 60%),radial-gradient(900px 700px at 10% 5%,rgba(69,200,239,.12),transparent 60%),var(--bg)}
-.mono{font-family:'JetBrains Mono',monospace}
-header.nav{position:sticky;top:0;z-index:100;background:rgba(10,13,19,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
-.nav-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
-.brand .dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;box-shadow:0 0 18px rgba(69,200,239,.5)}
-.brand .dot svg{width:12px;height:12px}
-.nav-right{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
-.nav-right a.link:hover{color:var(--text)}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--cyan);color:#04121a;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:9px;transition:all .2s var(--ease)}
-.nav-cta:hover{background:var(--cyan-bright);transform:translateY(-1px)}
-.doc-head{max-width:1180px;margin:0 auto;padding:64px 24px 26px}
-.doc-head .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
-.doc-head .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan);opacity:.7}
-.doc-head h1{font-size:clamp(34px,5.5vw,54px);font-weight:900;letter-spacing:-.03em}
-.doc-head h1 .grad{background:linear-gradient(110deg,var(--cyan-bright),var(--violet-bright) 75%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.doc-head p{color:var(--muted);max-width:720px;margin-top:16px;font-size:17px}
-.layout{max-width:1180px;margin:0 auto;padding:20px 24px 100px;display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}}
-.toc{position:sticky;top:88px;font-size:13.5px;max-height:calc(100vh - 110px);overflow-y:auto}
-.toc-h{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px}
-.toc ul{list-style:none}
-.toc>ul>li>a{display:block;padding:6px 0 6px 14px;color:var(--muted);border-left:2px solid var(--line);transition:all .18s}
-.toc>ul>li>a:hover{color:var(--text);border-color:var(--line-2)}
-.toc a.active{color:var(--cyan-bright);border-color:var(--cyan)}
-.toc .sub ul{margin:2px 0 8px}
-.toc .sub a{display:block;padding:4px 0 4px 26px;color:var(--muted-2);border-left:2px solid var(--line);font-size:12.5px;transition:all .18s}
-.toc .sub a:hover{color:var(--muted)}
-.toc .sub a.active{color:var(--cyan-bright);border-color:var(--cyan)}
-.content{min-width:0}
-.content h2{font-size:clamp(24px,3.2vw,32px);font-weight:800;letter-spacing:-.02em;margin:52px 0 8px;padding-top:12px;scroll-margin-top:84px}
-.content h2:first-child{margin-top:0}
-.content h3{font-size:20px;font-weight:700;margin:0 0 6px;scroll-margin-top:84px}
-.content p{color:var(--muted-1,#aeb9c7);margin:12px 0;font-size:15.5px}
-.content p.lead{color:var(--muted);font-size:17px}
-.content ul.bullets{margin:14px 0 14px 2px;padding-left:0;list-style:none}
-.content ul.bullets li{position:relative;padding-left:22px;margin:9px 0;color:var(--muted);font-size:15.5px}
-.content ul.bullets li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--cyan),var(--violet))}
-.content ul.bullets b,.content p b{color:var(--text);font-weight:600}
-.content code.inline{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--panel-2);border:1px solid var(--line);color:var(--cyan-bright);padding:1px 6px;border-radius:5px}
-.tbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tbl th,.tbl td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
-.tbl thead th{background:var(--panel);color:var(--muted-2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-.tbl tbody tr:last-child td,.tbl tr:last-child td{border-bottom:none}
-.tbl td:first-child code,.tbl td:first-child{font-family:'JetBrains Mono',monospace;color:var(--cyan-bright);white-space:nowrap}
-.code-card{background:#0b0f16;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;margin:16px 0;box-shadow:0 20px 50px -24px rgba(0,0,0,.7)}
-.code-top{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
-.code-top .tl{display:flex;gap:6px}
-.code-top .tl i{width:11px;height:11px;border-radius:50%;display:block;background:var(--line-2)}
-.code-top .tl i:nth-child(1){background:#ff5f57}.code-top .tl i:nth-child(2){background:#febc2e}.code-top .tl i:nth-child(3){background:#28c840}
-.code-top .cname{margin-left:6px;font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
-.code-top .copy{margin-left:auto;font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--muted);background:var(--bg-2);border:1px solid var(--line-2);padding:4px 12px;border-radius:7px;cursor:pointer;transition:all .18s}
-.code-top .copy:hover{color:var(--cyan-bright);border-color:var(--cyan)}
-.code-top .copy.done{color:var(--green);border-color:var(--green)}
-pre{margin:0;padding:16px 18px;overflow-x:auto}
-pre code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.75;color:#c8d3e0;white-space:pre}
-.ex{padding:26px 0;border-top:1px solid var(--line)}
-.ex:first-of-type{border-top:none}
-.callout{display:flex;gap:14px;background:linear-gradient(180deg,rgba(124,108,240,.08),rgba(124,108,240,.02));border:1px solid rgba(124,108,240,.3);border-radius:12px;padding:16px 18px;margin:18px 0}
-.callout .ci{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(124,108,240,.18);display:grid;place-items:center}
-.callout .ci svg{width:17px;height:17px;color:var(--violet-bright)}
-.callout p{margin:0;color:var(--muted);font-size:14.5px}
-.callout b{color:var(--text)}
-footer{border-top:1px solid var(--line);background:var(--bg-2)}
-.foot-in{max-width:1180px;margin:0 auto;padding:30px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
-.foot-in a:hover{color:var(--cyan)}
-.backtop{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
-.scroll-prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:200;box-shadow:0 0 10px var(--cyan)}
-.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--text);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line-2);border-bottom-width:2px;border-radius:7px;line-height:1}
-.kbd + .kbd{margin-left:5px}
-.kbd-plus{color:var(--muted-2);margin:0 5px;font-size:12px}
-.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-@media(max-width:680px){.sc-grid{grid-template-columns:1fr}}
-.sc-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.sc-card h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:600;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg-2)}
-.sc-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 18px;border-bottom:1px solid var(--line)}
-.sc-row:last-child{border-bottom:none}
-.sc-row .lab{color:var(--muted);font-size:14.5px}
-.sc-row .keys{display:flex;align-items:center;flex:none}
-
-.guide-btn{display:inline-flex;align-items:center;gap:9px;background:var(--cyan);color:#04121a;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px;transition:all .2s var(--ease);margin-top:8px}
-.guide-btn:hover{background:var(--cyan-bright);transform:translateY(-2px)}
-.guide-btn svg{width:16px;height:16px}
-.steps{list-style:none;counter-reset:st;margin:20px 0 8px}
-.steps li{position:relative;padding:0 0 22px 48px;counter-increment:st}
-.steps li:last-child{padding-bottom:2px}
-.steps li::before{content:counter(st);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:9px;background:var(--panel);border:1px solid var(--line-2);color:var(--cyan-bright);font-weight:700;font-size:14px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:4px;width:1px;background:var(--line)}
-.steps li b{color:var(--text);font-size:15.5px}
-.steps li p{margin:5px 0 0}
-</style>
+<meta name="description" content="Velox Editor documentation: installing, projects and autosave, importing media, the timeline, keyframes, colour, chroma key, crop, motion tracking, text, auto subtitles, export settings, keyboard shortcuts and troubleshooting.">
+<link rel="canonical" href="https://www.veloxeditor.com/docs.html">
+<meta name="theme-color" content="#0b0d11">
+<meta property="og:title" content="Velox Editor documentation">
+<meta property="og:image" content="https://www.veloxeditor.com/assets/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="scroll-prog" id="scrollProg"></div>
-<header class="nav"><div class="nav-inner"><a href="index.html" class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4l14 8L6 20V4z" fill="#04121a"/></svg></span>VELOX</a><div class="nav-right"><a class="link" href="index.html">Home</a><a class="link" href="scriptfx.html">Script FX</a><a class="nav-cta" href="https://kcfresh53.gumroad.com/l/nskade?wanted=true"><svg viewBox="0 0 24 24" fill="none" width="15" height="15"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="#04121a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Buy for $20</a></div></div></header>
-<div class="doc-head"><span class="eyebrow">Documentation</span><h1>Velox Editor <span class="grad">docs</span></h1><p>Everything you need to install Velox Editor, learn the timeline, and ship a finished render. Start with installation, then explore the features and keyboard shortcuts.</p></div>
-<div class="layout"><nav class="toc"><span class="toc-h">On this page</span><ul><li><a href="#install" data-t="install">Installation</a></li><li><a href="#getting-started" data-t="getting-started">Getting started</a></li><li><a href="#features" data-t="features">Features</a></li><li class="sub"><ul><li><a href="#f-timeline" data-t="f-timeline">Multi-track timeline</a></li><li><a href="#f-import" data-t="f-import">Media import</a></li><li><a href="#f-playback" data-t="f-playback">Playback</a></li><li><a href="#f-transform" data-t="f-transform">Transform &amp; keyframes</a></li><li><a href="#f-color" data-t="f-color">Color correction</a></li><li><a href="#f-chroma" data-t="f-chroma">Chroma key</a></li><li><a href="#f-crop" data-t="f-crop">Crop</a></li><li><a href="#f-transitions" data-t="f-transitions">Transitions &amp; fades</a></li><li><a href="#f-tracking" data-t="f-tracking">Motion tracking</a></li><li><a href="#f-text" data-t="f-text">Text &amp; titles</a></li><li><a href="#f-subtitles" data-t="f-subtitles">Auto subtitles</a></li><li><a href="#f-export" data-t="f-export">Export &amp; GPU acceleration</a></li><li><a href="#f-project" data-t="f-project">Project &amp; history</a></li></ul></li><li><a href="#shortcuts" data-t="shortcuts">Keyboard shortcuts</a></li><li><a href="#scriptfx" data-t="scriptfx">Scriptable clips</a></li></ul></nav><main class="content">
-<h2 id="install">Installation</h2><p class="lead">Purchase and download Velox Editor for your platform, then make sure FFmpeg is installed. Velox uses <code class="inline">ffmpeg</code> and <code class="inline">ffprobe</code> for media import, transcoding, and export, and both must be available on your system PATH.</p><div class="callout"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></span><p><b>Get the app for $20.</b> Purchase Velox Editor through <a href="https://kcfresh53.gumroad.com/l/nskade?wanted=true" target="_blank" rel="noopener" style="color:var(--cyan-bright)">Gumroad checkout</a>, download the build for your platform, then follow the FFmpeg steps for your operating system below.</p></div><h3>macOS</h3><p>The simplest route is <a href="https://brew.sh" target="_blank" rel="noopener" style="color:var(--cyan-bright)">Homebrew</a>, which installs both binaries and adds them to your PATH automatically:</p><div class="code-card"><div class="code-top"><span class="tl"><i></i><i></i><i></i></span><span class="cname">Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>brew install ffmpeg</code></pre></div><p>If you prefer not to use Homebrew, download a static build from <code class="inline">ffmpeg.org</code> or <code class="inline">evermeet.cx/ffmpeg</code>, then move the <code class="inline">ffmpeg</code> and <code class="inline">ffprobe</code> binaries into a directory on your PATH, such as <code class="inline">/usr/local/bin</code>.</p><div class="callout"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.9a2 2 0 00-3.4 0z"/></svg></span><p><b>Sign the app before first launch.</b> Because Velox is distributed outside the App Store, macOS Gatekeeper may block it. After moving Velox Editor into your Applications folder, run this once in Terminal, then open the app normally:</p></div><div class="code-card"><div class="code-top"><span class="tl"><i></i><i></i><i></i></span><span class="cname">Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>xattr -cr '/Applications/Velox Editor.app'</code></pre></div><h3>Windows</h3><p>Install FFmpeg with a package manager, which adds it to your PATH for you:</p><div class="code-card"><div class="code-top"><span class="tl"><i></i><i></i><i></i></span><span class="cname">PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>winget install Gyan.FFmpeg
-# or, with Chocolatey:
-choco install ffmpeg</code></pre></div><p>To install manually, download a build from <code class="inline">gyan.dev</code> or <code class="inline">ffmpeg.org</code>, extract it, and add the <code class="inline">bin</code> folder (the one containing <code class="inline">ffmpeg.exe</code> and <code class="inline">ffprobe.exe</code>) to your PATH under System Properties, Environment Variables, Path. Restart Velox after changing your PATH.</p><h3>Linux</h3><p>Install FFmpeg from your distribution package manager. This places <code class="inline">ffmpeg</code> and <code class="inline">ffprobe</code> on your PATH:</p><div class="code-card"><div class="code-top"><span class="tl"><i></i><i></i><i></i></span><span class="cname">bash</span><button class="copy" type="button">Copy</button></div><pre><code># Debian / Ubuntu
-sudo apt install ffmpeg
+<a class="skip" href="#main">Skip to content</a>
 
-# Fedora
-sudo dnf install ffmpeg
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="Velox Editor home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181b21"/><circle cx="16" cy="16" r="10" fill="#0c0e12" stroke="#2b303a"/><path d="M13.75 11.5v9l7.25-4.5z" fill="#22a8e6" stroke="#22a8e6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      Velox Editor
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="scriptfx.html">Script FX</a>
+      <a href="releasenotes.html">Changelog</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://kcfresh53.gumroad.com/l/nskade?wanted=true">
+      <svg class="i" aria-hidden="true"><use href="assets/icons.svg#cart"/></svg>Buy · $20
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
+      <svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+    </button>
+  </div>
+</header>
 
-# Arch
-sudo pacman -S ffmpeg</code></pre></div><p>If you run the AppImage build, make it executable first with <code class="inline">chmod +x Velox-Editor.AppImage</code>, then launch it. The AppImage still relies on FFmpeg being on your PATH.</p><h3>Verify the install</h3><p>Confirm both tools are visible from a terminal. If each command prints a version, Velox will find them:</p><div class="code-card"><div class="code-top"><span class="tl"><i></i><i></i><i></i></span><span class="cname">Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>ffmpeg -version
-ffprobe -version</code></pre></div>
-<h2 id="getting-started">Getting started</h2>
-<p class="lead">From a fresh install to a finished render in five steps.</p>
-<ol class="steps"><li><b>Install and open Velox.</b><p>Follow the installation steps above and confirm that ffmpeg and ffprobe are on your PATH.</p></li><li><b>Import your media.</b><p>Click Add File or drag video, audio, and images into the Media panel. Velox reads them with ffprobe and auto-transcodes incompatible pixel formats for a browser-safe preview.</p></li><li><b>Build the timeline.</b><p>Drag clips from the Media panel onto video, audio, image, or text tracks. Snapping and the scrubber help you line everything up.</p></li><li><b>Edit and add effects.</b><p>Switch tools with keyboard shortcuts, then apply transforms, keyframes, color correction, chroma key, crop, transitions, subtitles, and Script FX overlays.</p></li><li><b>Export.</b><p>Choose MP4, WebM, or MOV with your resolution, frame rate, and bitrate. Velox uses your GPU encoder when one is available and falls back to CPU automatically.</p></li></ol>
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <h1>Documentation</h1>
+    <p>How to install Velox Editor and use every part of it, from your first import to a finished export.</p>
+    <div class="meta"><span>Covers Beta 1.2</span><span>Updated December 2026</span></div>
+  </div>
+</div>
 
-<h2 id="features">Features</h2>
-<p class="lead">A tour of what Velox Editor can do, from import to a hardware-accelerated final render.</p>
-<div class="ex" id="f-timeline"><h3>Multi-track timeline</h3><p>Video, audio, image, and text tracks with drag-and-drop from the source media panel. Clip snapping, an adjustable scrubber, autosave recovery, and a full undo/redo history keep the timeline fast and forgiving.</p></div>
-<div class="ex" id="f-import"><h3>Media import</h3><p>Files are read with ffprobe on import, and incompatible pixel formats (yuvj420p, 10-bit, full-range) are auto-transcoded to a browser-safe form so previews stay accurate.</p></div>
-<div class="ex" id="f-playback"><h3>Playback</h3><p>Real-time preview with frame-accurate seeking and keyboard shortcuts for scrubbing, play, and pause.</p></div>
-<div class="ex" id="f-transform"><h3>Transform &amp; keyframes</h3><p>Animate position, scale, rotation, and opacity per property with cubic-bezier easing. Effect keyframes extend animation to color filters and transforms, and they render correctly through the exporter.</p></div>
-<div class="ex" id="f-color"><h3>Color correction</h3><p>Temperature, tint, brightness, contrast, saturation, highlights, and shadows, all with a live preview in the editor.</p></div>
-<div class="ex" id="f-chroma"><h3>Chroma key</h3><p>Pull green or blue screen composites with similarity, smoothness, and spill-suppression controls.</p></div>
-<div class="ex" id="f-crop"><h3>Crop</h3><p>Non-destructive per-edge cropping that never alters your source footage.</p></div>
-<div class="ex" id="f-transitions"><h3>Transitions &amp; fades</h3><p>Fade, slide, zoom, and wipe transitions with directional control and manually adjustable length, plus a visual cubic-bezier editor for fade-in and fade-out curves.</p></div>
-<div class="ex" id="f-tracking"><h3>Motion tracking</h3><p>SSD template matching follows a region you set and bakes the result into position keyframes you can attach to any layer.</p></div>
-<div class="ex" id="f-text"><h3>Text &amp; titles</h3><p>Font family, bold, italic, underline, alignment, and a bounding box. A font manager modal lets you browse and select fonts, with accurate italics in both preview and export.</p></div>
-<div class="ex" id="f-subtitles"><h3>Auto subtitles</h3><p>Whisper-based speech-to-text generates subtitle tracks. Pick a language, set a minimum-confidence floor, and choose a target track.</p></div>
-<div class="ex" id="f-export"><h3>Export &amp; GPU acceleration</h3><p>Export to MP4, WebM, or MOV with configurable resolution, frame rate, and bitrate. Velox auto-detects hardware encoders (VideoToolbox, NVENC, VA-API, QSV, AMF) and falls back to CPU automatically. Longer renders show a formatted time estimate.</p></div>
-<div class="ex" id="f-project"><h3>Project &amp; history</h3><p>Save and open projects with autosave recovery. Detach audio from a clip, delete imported source media from the media panel, and step through a full undo/redo history at any time.</p></div>
+<div class="wrap docs">
+  <nav class="toc" aria-label="On this page">
+    <h2>Get started</h2>
+    <ul>
+      <li><a href="#install">Installation</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#interface">The interface</a></li>
+      <li><a href="#projects">Projects and autosave</a></li>
+    </ul>
+    <h2>Editing</h2>
+    <ul>
+      <li><a href="#import">Importing media</a></li>
+      <li><a href="#timeline">The timeline</a></li>
+      <li><a href="#clips">Working with clips</a></li>
+      <li><a href="#transform">Transform and keyframes</a></li>
+      <li><a href="#transitions">Transitions and fades</a></li>
+      <li><a href="#color">Colour filter</a></li>
+      <li><a href="#chroma">Chroma key</a></li>
+      <li><a href="#crop">Crop</a></li>
+      <li><a href="#tracking">Motion tracking</a></li>
+      <li><a href="#text">Text and titles</a></li>
+      <li><a href="#subtitles">Auto subtitles</a></li>
+      <li><a href="#scriptfx">Script FX</a></li>
+    </ul>
+    <h2>Finish</h2>
+    <ul>
+      <li><a href="#export">Exporting</a></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+  </nav>
 
-<h2 id="shortcuts">Keyboard shortcuts</h2><p class="lead">Velox is built for a keyboard-first workflow. Press a tool key to switch instantly, scrub with the spacebar and arrows, and drive the whole project without leaving the timeline.</p><div class="callout"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><p>On macOS the modifier is <b>Cmd</b>. On Windows and Linux use <b>Ctrl</b> for the same actions.</p></div><div class="sc-grid"><div class="sc-card"><h4>Tools</h4><div class="sc-row"><span class="lab">Select</span><span class="keys"><span class="kbd">V</span></span></div><div class="sc-row"><span class="lab">Razor</span><span class="keys"><span class="kbd">C</span></span></div><div class="sc-row"><span class="lab">Motion tracker</span><span class="keys"><span class="kbd">Y</span></span></div><div class="sc-row"><span class="lab">Color</span><span class="keys"><span class="kbd">E</span></span></div><div class="sc-row"><span class="lab">Crop</span><span class="keys"><span class="kbd">H</span></span></div><div class="sc-row"><span class="lab">Keyframes</span><span class="keys"><span class="kbd">K</span></span></div><div class="sc-row"><span class="lab">Subtitle</span><span class="keys"><span class="kbd">U</span></span></div></div><div class="sc-card"><h4>Playback</h4><div class="sc-row"><span class="lab">Play or pause</span><span class="keys"><span class="kbd">Space</span></span></div><div class="sc-row"><span class="lab">Step one frame back</span><span class="keys"><span class="kbd">&larr;</span></span></div><div class="sc-row"><span class="lab">Step one frame forward</span><span class="keys"><span class="kbd">&rarr;</span></span></div></div><div class="sc-card"><h4>Timeline &amp; zoom</h4><div class="sc-row"><span class="lab">Zoom in</span><span class="keys"><span class="kbd">Ctrl</span><span class="kbd-plus">+</span><span class="kbd">=</span></span></div><div class="sc-row"><span class="lab">Zoom out</span><span class="keys"><span class="kbd">Ctrl</span><span class="kbd-plus">+</span><span class="kbd">-</span></span></div></div><div class="sc-card"><h4>Project</h4><div class="sc-row"><span class="lab">Save</span><span class="keys"><span class="kbd">Cmd</span><span class="kbd-plus">+</span><span class="kbd">S</span></span></div><div class="sc-row"><span class="lab">Open</span><span class="keys"><span class="kbd">Cmd</span><span class="kbd-plus">+</span><span class="kbd">O</span></span></div><div class="sc-row"><span class="lab">Export</span><span class="keys"><span class="kbd">Cmd</span><span class="kbd-plus">+</span><span class="kbd">E</span></span></div><div class="sc-row"><span class="lab">Undo</span><span class="keys"><span class="kbd">Cmd</span><span class="kbd-plus">+</span><span class="kbd">Z</span></span></div><div class="sc-row"><span class="lab">Redo</span><span class="keys"><span class="kbd">Cmd</span><span class="kbd-plus">+</span><span class="kbd">Shift</span><span class="kbd-plus">+</span><span class="kbd">Z</span></span></div></div></div>
-<h2 id="scriptfx">Scriptable clips</h2>
-<p>Script FX is the headline feature of Velox: drop a Script FX clip on the timeline and program a custom overlay in JavaScript, from animated graphs and live waveforms to lower-thirds and generative backgrounds. Everything runs in a sandboxed worker and renders frame-for-frame into your export.</p>
-<a class="guide-btn" href="scriptfx.html">Open the Script FX guide <svg viewBox="0 0 24 24" fill="none" stroke="#04121a" stroke-width="2.2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+  <article class="prose">
 
-</main></div>
-<footer><div class="foot-in"><span>© 2026 Velox Editor. All rights reserved.</span><a class="backtop" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg></a></div></footer>
+<section id="install">
+  <h2>Installation</h2>
+  <p class="lead">Buy Velox on Gumroad, download the build for your system, and install it. FFmpeg is bundled with the app, so there is nothing else to set up.</p>
 
-<script>
-const prog=document.getElementById('scrollProg');
-addEventListener('scroll',function(){
-  const hh=document.documentElement.scrollHeight-innerHeight;
-  prog.style.width=(hh>0?scrollY/hh*100:0)+'%';
-},{passive:true});
-document.querySelectorAll('.copy').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    const code=btn.closest('.code-card').querySelector('code').innerText;
-    navigator.clipboard.writeText(code).then(function(){
-      btn.textContent='Copied';btn.classList.add('done');
-      setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1600);
-    }).catch(function(){ btn.textContent='Copy failed'; setTimeout(function(){btn.textContent='Copy';},1600); });
-  });
-});
-const links=[].slice.call(document.querySelectorAll('.toc a'));
-const map={};
-links.forEach(function(a){ const id=a.getAttribute('data-t'); const el=document.getElementById(id); if(el) map[id]=a; });
-const targets=Object.keys(map).map(function(id){return document.getElementById(id);});
-const spy=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(e.isIntersecting){
-      links.forEach(function(a){a.classList.remove('active');});
-      const a=map[e.target.id]; if(a){a.classList.add('active');}
-    }
-  });
-},{rootMargin:'-84px 0px -70% 0px',threshold:0});
-targets.forEach(function(t){spy.observe(t);});
-</script>
+  <h3>System requirements</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>System</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td>macOS</td><td>macOS 11 Big Sur or later, Apple Silicon or Intel</td></tr>
+      <tr><td>Windows</td><td>Windows 10 or 11, 64-bit</td></tr>
+      <tr><td>Linux</td><td>64-bit (x86_64) desktop distribution</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="Operating system">
+      <button role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true" data-os="macos">macOS</button>
+      <button role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" data-os="windows">Windows</button>
+      <button role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1" data-os="linux">Linux</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+      <ol class="steps">
+        <li><strong>Download the right build.</strong><p>Choose Apple Silicon for M-series Macs and Intel for older Macs. If you are not sure, open the Apple menu and choose About This Mac: a "Chip" line means Apple Silicon.</p></li>
+        <li><strong>Move it to Applications.</strong><p>Open the disk image and drag Velox Editor into your Applications folder.</p></li>
+        <li><strong>Allow it to open.</strong><p>Velox is distributed outside the App Store, so Gatekeeper may say the app is damaged or cannot be checked. Run this once in Terminal, then open the app normally:</p>
+          <div class="codeblock"><div class="bar"><span>Terminal</span><button class="copy-btn" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre>xattr -cr "/Applications/Velox Editor.app"</pre></div>
+        </li>
+      </ol>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+      <ol class="steps">
+        <li><strong>Run the installer.</strong><p>Download the Windows installer and open it.</p></li>
+        <li><strong>Get past SmartScreen if it appears.</strong><p>Windows may warn about an unrecognised app the first time. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
+        <li><strong>Launch Velox Editor.</strong><p>You will find it in the Start menu.</p></li>
+      </ol>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
+      <p>Use the AppImage on any distribution, or the <code>.deb</code> package on Debian and Ubuntu.</p>
+      <div class="codeblock"><div class="bar"><span>bash</span><button class="copy-btn" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre># AppImage
+chmod +x Velox*.AppImage
+./Velox*.AppImage
+
+# or the Debian / Ubuntu package
+sudo apt install ./Velox*.deb</pre></div>
+    </div>
+  </div>
+
+  <div class="note"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"/></svg><p><strong>Coming from Beta 1.1 or earlier?</strong> You no longer need FFmpeg on your PATH. Velox now uses its own bundled copy, so you can uninstall a system FFmpeg you only installed for Velox.</p></div>
+</section>
+
+<section id="quick-start">
+  <h2 class="anchor"><a class="hash" href="#quick-start" aria-hidden="true">#</a>Quick start</h2>
+  <ol class="steps">
+    <li><strong>Import media.</strong><p>Click <strong>Add File</strong> in the Media panel, or drag files from your desktop onto it.</p></li>
+    <li><strong>Build the edit.</strong><p>Drag clips from the Media panel onto the timeline. A new project starts with video and audio tracks; add more with the <strong>+</strong> button.</p></li>
+    <li><strong>Cut and arrange.</strong><p>Press <kbd>C</kbd> for the Razor tool to split clips, <kbd>V</kbd> to go back to Select, and drag clips to move them. Snapping keeps edits tight.</p></li>
+    <li><strong>Polish.</strong><p>Right-click a clip for fades, keyframes, colour, chroma key, crop, motion tracking and subtitles. Drag transitions from the Transitions tab.</p></li>
+    <li><strong>Export.</strong><p>Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>E</kbd>, pick a resolution and quality preset, and choose where to save.</p></li>
+  </ol>
+</section>
+
+<section id="interface">
+  <h2 class="anchor"><a class="hash" href="#interface" aria-hidden="true">#</a>The interface</h2>
+  <figure class="shot">
+    <picture>
+      <source type="image/avif" srcset="assets/img/editor-800.avif 800w, assets/img/editor-1280.avif 1280w" sizes="(max-width: 920px) calc(100vw - 48px), 760px">
+      <img src="assets/img/editor-1280.jpg" width="1988" height="1201" loading="lazy" decoding="async" alt="The Velox Editor window">
+    </picture>
+  </figure>
+  <ul>
+    <li><strong>Header</strong>: project name, New, Open, Save, Save As, Undo, Redo, Settings and Export.</li>
+    <li><strong>Tool bar</strong> (left): Select, Razor, Motion Tracker, Color Filter, Crop, Keyframes and Auto Subtitles. With a tool active, clicking a clip opens that tool's editor. Each button shows its shortcut.</li>
+    <li><strong>Player</strong>: the live preview with play/pause, skip to start and end, loop and volume.</li>
+    <li><strong>Media and Transitions</strong> (right): your imported files, and the transitions you can drag onto clips.</li>
+    <li><strong>Timeline</strong> (bottom): tracks, the ruler and playhead, snapping, zoom and track groups.</li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2 class="anchor"><a class="hash" href="#projects" aria-hidden="true">#</a>Projects and autosave</h2>
+  <p>Projects are saved as <code>.velox</code> files. A project stores references to your media, not copies of it, so keep source files where they are or relink by re-importing them.</p>
+  <ul>
+    <li><strong>Autosave</strong>: every change is written to an autosave file in the app's data folder. If Velox closes unexpectedly, your last state is restored the next time you open it.</li>
+    <li><strong>Undo</strong>: Velox keeps 50 steps of undo and redo history.</li>
+    <li><strong>Save As</strong> writes a copy under a new name. Open accepts <code>.velox</code> and <code>.json</code> project files.</li>
+  </ul>
+</section>
+
+<section id="import">
+  <h2 class="anchor"><a class="hash" href="#import" aria-hidden="true">#</a>Importing media</h2>
+  <p>Add files with <strong>Add File</strong> or by dropping them on the Media panel. Velox reads each file's duration, resolution, rotation and audio layout with FFprobe and generates a thumbnail.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Type</th><th>Formats</th></tr></thead>
+    <tbody>
+      <tr><td>Video</td><td>MP4, MOV, WebM, MKV, AVI</td></tr>
+      <tr><td>Audio</td><td>MP3, WAV, AAC, OGG, FLAC</td></tr>
+      <tr><td>Images</td><td>PNG, JPEG, GIF, WebP</td></tr>
+    </tbody>
+  </table></div>
+  <p>Video that the preview cannot decode directly (for example full-range <code>yuvj420p</code> or 10-bit footage) is converted to a preview-friendly copy automatically. Your export always reads the original file.</p>
+  <p>To remove a file from the project, right-click it in the Media panel and choose <strong>Delete</strong>. This removes it from the project only, never from your disk.</p>
+</section>
+
+<section id="timeline">
+  <h2 class="anchor"><a class="hash" href="#timeline" aria-hidden="true">#</a>The timeline</h2>
+  <h3>Tracks</h3>
+  <p>Click <strong>+</strong> (Add Track) to add a Video, Audio, Image, Text or Script FX track. Each track header has:</p>
+  <ul>
+    <li><strong>Hide</strong> (eye) on visual tracks or <strong>Mute</strong> on audio tracks.</li>
+    <li><strong>Lock</strong>, which stops clips on the track from being moved or edited.</li>
+    <li><strong>Volume</strong>: drag to adjust; the tooltip shows the level in dB.</li>
+    <li>A drag handle to reorder tracks.</li>
+  </ul>
+  <p>Right-click a track header to hide or mute it, lock it, delete it, or manage groups.</p>
+
+  <h3>Track groups</h3>
+  <p>Right-click a track and choose <strong>New Group from Track</strong>, then add other tracks to it from their menus. Click a group header to collapse or expand it, double-click its name to rename it, and right-click it to <strong>Ungroup</strong>. Groups only organise the view; they never change how the project renders.</p>
+
+  <h3>Zoom and navigation</h3>
+  <ul>
+    <li>Hold <kbd>⌘</kbd>/<kbd>Ctrl</kbd> and scroll to zoom around the pointer, or use the zoom slider and buttons. Zoom is logarithmic, so the slider stays precise from hours down to single frames.</li>
+    <li><strong>Fit</strong> zooms to show the whole project.</li>
+    <li>Click or drag in the ruler to move the playhead.</li>
+    <li>The <strong>Snap</strong> toggle snaps clip edges to other clips and the playhead while you drag or trim.</li>
+  </ul>
+</section>
+
+<section id="clips">
+  <h2 class="anchor"><a class="hash" href="#clips" aria-hidden="true">#</a>Working with clips</h2>
+  <ul>
+    <li><strong>Move</strong>: drag a clip along its track or onto another track of the same kind.</li>
+    <li><strong>Trim</strong>: drag either edge of a clip.</li>
+    <li><strong>Split</strong>: click with the Razor tool (<kbd>C</kbd>), or right-click and choose <strong>Split at Playhead</strong>.</li>
+    <li><strong>Select several</strong>: Shift-click clips to add or remove them from the selection.</li>
+    <li><strong>Delete</strong>: select a clip and press <kbd>Delete</kbd> or <kbd>Backspace</kbd>, or choose <strong>Remove Clip</strong>.</li>
+  </ul>
+  <p>The clip context menu also has:</p>
+  <ul>
+    <li><strong>Speed</strong>: 0.25×, 0.5×, 0.75×, 1×, 1.25×, 1.5× or 2×.</li>
+    <li><strong>Mute Clip</strong>, <strong>Duplicate</strong>, and <strong>Detach Audio</strong> (video clips) to split the sound onto its own audio clip.</li>
+    <li><strong>Color: Red, Green or Blue</strong> labels to organise busy timelines, and <strong>Clear Color</strong>.</li>
+  </ul>
+  <p>Audio clips draw the real waveform of their source file, which makes it easy to cut on beats and dialogue.</p>
+</section>
+
+<section id="transform">
+  <h2 class="anchor"><a class="hash" href="#transform" aria-hidden="true">#</a>Transform and keyframes</h2>
+  <p>Select a visual clip and drag it in the player to move it; drag the corner handles to scale. Text clips resize their text box instead of scaling.</p>
+  <p>To animate, right-click a clip and choose <strong>Edit Keyframes…</strong>, double-click it, or switch to the Keyframes tool (<kbd>K</kbd>) and click it. The editor has two tabs:</p>
+  <ul>
+    <li><strong>Transform</strong>: position X and Y, scale, rotation and opacity.</li>
+    <li><strong>Effects</strong>: the values of the clip's colour filter, so you can animate a grade over time.</li>
+  </ul>
+  <p>Use <strong>+ At playhead</strong> to add a keyframe at the current time, drag keyframes to retime them, and drag the bezier handles to shape the easing between two keyframes. Each property animates independently, and the exporter samples the same curves you see in the preview.</p>
+  <figure class="shot">
+    <picture>
+      <source type="image/avif" srcset="assets/img/keyframes-800.avif 800w, assets/img/keyframes-1280.avif 1280w" sizes="(max-width: 920px) calc(100vw - 48px), 760px">
+      <img src="assets/img/keyframes-1280.jpg" width="1988" height="1201" loading="lazy" decoding="async" alt="The keyframe editor">
+    </picture>
+  </figure>
+</section>
+
+<section id="transitions">
+  <h2 class="anchor"><a class="hash" href="#transitions" aria-hidden="true">#</a>Transitions and fades</h2>
+  <h3>Transitions</h3>
+  <p>Open the <strong>Transitions</strong> tab next to Media and drag a transition onto the start or end of a clip, or onto the cut between two clips. Available transitions:</p>
+  <ul>
+    <li><strong>Fade</strong>: cross-fades opacity.</li>
+    <li><strong>Slide</strong> left, right, up or down.</li>
+    <li><strong>Zoom</strong>: scales in from zero.</li>
+    <li><strong>Wipe</strong> left, right, up or down.</li>
+  </ul>
+  <p>Transitions default to 0.5 seconds. Right-click the clip to edit the in or out length, or to remove one or both transitions. When two neighbouring clips on the same track have matching transitions at the cut, Velox renders a true overlapping cross-transition.</p>
+  <h3>Fades</h3>
+  <p>Right-click a clip and choose <strong>Fade In…</strong> or <strong>Fade Out…</strong> to set a duration and draw the curve's shape in the bezier editor. <strong>Clear Fades</strong> removes both.</p>
+</section>
+
+<section id="color">
+  <h2 class="anchor"><a class="hash" href="#color" aria-hidden="true">#</a>Colour filter</h2>
+  <p>Choose <strong>Add Color Filter…</strong> from a video or image clip's menu, or switch to the Color Filter tool (<kbd>E</kbd>) and click the clip. The editor shows a live preview while you adjust:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Control</th><th>Range</th></tr></thead>
+    <tbody>
+      <tr><td>Brightness, Contrast</td><td>−1 to +1</td></tr>
+      <tr><td>Highlights, Shadows</td><td>−1 to +1</td></tr>
+      <tr><td>Saturation</td><td>−1 to +1</td></tr>
+      <tr><td>Temperature, Tint</td><td>−100 to +100</td></tr>
+    </tbody>
+  </table></div>
+  <p>Filters run on the GPU in the preview and are applied by FFmpeg on export. To animate them, use the Effects tab of the keyframe editor.</p>
+</section>
+
+<section id="chroma">
+  <h2 class="anchor"><a class="hash" href="#chroma" aria-hidden="true">#</a>Chroma key</h2>
+  <p>Choose <strong>Add Chroma Key…</strong> on a video or image clip. Pick the key colour from a preset (green, blue, red, black or white) or sample it, then tune:</p>
+  <ul>
+    <li><strong>Similarity</strong>: how close a colour must be to the key to be removed.</li>
+    <li><strong>Smoothness</strong>: how soft the edge between kept and removed areas is.</li>
+    <li><strong>Spill</strong>: how much of the key colour's tint is removed from the remaining edges.</li>
+  </ul>
+  <p>Put the keyed clip on a track above your background. <strong>Remove Chroma Key</strong> in the clip menu turns it off.</p>
+</section>
+
+<section id="crop">
+  <h2 class="anchor"><a class="hash" href="#crop" aria-hidden="true">#</a>Crop</h2>
+  <p>Choose <strong>Crop…</strong> on a video or image clip, or switch to the Crop tool (<kbd>H</kbd>) and click the clip, then drag each edge in. Cropping is non-destructive: the source file is never changed, and you can edit or reset the crop at any time.</p>
+</section>
+
+<section id="tracking">
+  <h2 class="anchor"><a class="hash" href="#tracking" aria-hidden="true">#</a>Motion tracking</h2>
+  <p>The tracker makes one clip follow something moving in the footage underneath it, for example a graphic that sticks to a person or a blur patch that covers a licence plate.</p>
+  <ol class="steps">
+    <li><strong>Place the overlay.</strong><p>Put the image or video clip that should move on a track above your footage.</p></li>
+    <li><strong>Open the tracker on the overlay.</strong><p>Right-click it and choose <strong>Motion Tracker…</strong>, or switch to the Motion Tracker tool (<kbd>Y</kbd>) and click it. Velox shows the composited footage below the clip at its first frame.</p></li>
+    <li><strong>Draw a region and track.</strong><p>Drag a box around a detailed, high-contrast part of the subject, then click <strong>Track</strong>. Velox follows it frame by frame with template matching.</p></li>
+    <li><strong>Apply.</strong><p>Choose <strong>Apply X</strong>, <strong>Apply Y</strong> or <strong>Apply Both</strong> to write the path as position keyframes on the overlay. Fine-tune them afterwards in the keyframe editor.</p></li>
+  </ol>
+  <p>If there is no video underneath, a video clip is tracked against its own footage instead.</p>
+</section>
+
+<section id="text">
+  <h2 class="anchor"><a class="hash" href="#text" aria-hidden="true">#</a>Text and titles</h2>
+  <p>Add a Text track and double-click it to create a text clip. Double-click the clip to edit its text in place, or right-click it for:</p>
+  <ul>
+    <li><strong>Edit Text…</strong> to change the words.</li>
+    <li><strong>Modify Font…</strong> to choose any font installed on your system, the size and colour, bold, italic, underline and alignment.</li>
+  </ul>
+  <p>Drag the handles in the player to resize the text box; text wraps inside it.</p>
+</section>
+
+<section id="subtitles">
+  <h2 class="anchor"><a class="hash" href="#subtitles" aria-hidden="true">#</a>Auto subtitles</h2>
+  <p>Right-click a video or audio clip and choose <strong>Generate Subtitles…</strong>, or switch to the Auto Subtitles tool (<kbd>U</kbd>) and click the clip. Then set:</p>
+  <ul>
+    <li><strong>Language</strong>: English (US or UK), Spanish, French, German, Italian, Portuguese (Brazil), Japanese, Chinese (Simplified) or Korean.</li>
+    <li><strong>Min confidence</strong>: words below this confidence are dropped.</li>
+    <li><strong>Target track</strong>: the text track that receives the subtitle clips.</li>
+  </ul>
+  <p>Transcription uses Whisper and runs entirely on your computer. The first time, Velox downloads the speech model (<code>ggml-tiny.bin</code>, about 75 MB) into its data folder; after that it works offline.</p>
+</section>
+
+<section id="scriptfx">
+  <h2 class="anchor"><a class="hash" href="#scriptfx" aria-hidden="true">#</a>Script FX</h2>
+  <p>Script FX clips draw programmable overlays with JavaScript and the Canvas 2D API. Add a <strong>Script FX</strong> track, double-click it to create a clip and open the editor, pick a preset or write your own, and press <strong>Apply</strong>.</p>
+  <div class="cards">
+    <a href="scriptfx.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#code"/></svg><div><b>Script FX guide</b><span>The scripting model, rules and 15 examples</span></div></a>
+    <a href="scriptfx.html#reference"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#list"/></svg><div><b>API reference</b><span>Everything in scope inside a script</span></div></a>
+  </div>
+</section>
+
+<section id="export">
+  <h2 class="anchor"><a class="hash" href="#export" aria-hidden="true">#</a>Exporting</h2>
+  <p>Click <strong>Export</strong> or press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>E</kbd>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Setting</th><th>Options</th></tr></thead>
+    <tbody>
+      <tr><td>Resolution</td><td>4K UHD (3840×2160), 2K QHD (2560×1440), 1080p, 720p, 480p, Square (1080×1080), or custom. The rotate button swaps width and height for portrait video.</td></tr>
+      <tr><td>Frame rate</td><td>23.976, 24, 25, 29.97, 30, 50, 59.94, 60 or 120 fps</td></tr>
+      <tr><td>Quality</td><td>Low, Medium or High set the bitrate from the resolution and frame rate. Moving the bitrate slider (1–50 Mbps) switches to Custom.</td></tr>
+      <tr><td>Format</td><td>MP4 or MOV (H.264 video, AAC audio), or WebM (VP9 video, Opus audio)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Changing the export resolution also resizes the editor canvas, so the preview always matches the output.</p>
+  <h3>GPU acceleration</h3>
+  <p>For MP4 and MOV, Velox detects a hardware H.264 encoder and uses it automatically:</p>
+  <ul>
+    <li><strong>macOS</strong>: VideoToolbox</li>
+    <li><strong>Windows</strong>: NVIDIA NVENC, Intel Quick Sync, or AMD AMF</li>
+    <li><strong>Linux</strong>: NVIDIA NVENC or VA-API</li>
+  </ul>
+  <p>If no hardware encoder is available, or it fails mid-export, Velox falls back to the CPU encoder (OpenH264) and carries on. WebM always encodes on the CPU.</p>
+</section>
+
+<section id="shortcuts">
+  <h2 class="anchor"><a class="hash" href="#shortcuts" aria-hidden="true">#</a>Keyboard shortcuts</h2>
+  <p>On macOS, <kbd>⌘</kbd> is the modifier; on Windows and Linux it is <kbd>Ctrl</kbd>. Shortcuts do not fire while you are typing in a text field. Everything except the navigation keys can be remapped in <a href="#settings">Settings</a>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Action</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Play / pause</td><td><kbd>Space</kbd></td></tr>
+      <tr><td>Previous / next frame</td><td><span class="keys"><kbd>←</kbd> <kbd>→</kbd></span></td></tr>
+      <tr><td>Jump back / forward 10 seconds</td><td><span class="keys"><kbd>Shift</kbd><span class="plus">+</span><kbd>←</kbd> <kbd>→</kbd></span></td></tr>
+      <tr><td>Go to start / end</td><td><span class="keys"><kbd>Home</kbd> <kbd>End</kbd></span></td></tr>
+      <tr><td>Select tool</td><td><kbd>V</kbd></td></tr>
+      <tr><td>Razor tool</td><td><kbd>C</kbd></td></tr>
+      <tr><td>Motion tracker</td><td><kbd>Y</kbd></td></tr>
+      <tr><td>Colour filter</td><td><kbd>E</kbd></td></tr>
+      <tr><td>Crop</td><td><kbd>H</kbd></td></tr>
+      <tr><td>Keyframes</td><td><kbd>K</kbd></td></tr>
+      <tr><td>Auto subtitles</td><td><kbd>U</kbd></td></tr>
+      <tr><td>Zoom in / out</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>=</kbd> <kbd>⌘</kbd><span class="plus">+</span><kbd>-</kbd></span></td></tr>
+      <tr><td>Zoom around the pointer</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span>scroll</span></td></tr>
+      <tr><td>Delete selected clip</td><td><span class="keys"><kbd>Delete</kbd> <kbd>Backspace</kbd></span></td></tr>
+      <tr><td>Undo</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Z</kbd></span></td></tr>
+      <tr><td>Redo</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd></span></td></tr>
+      <tr><td>New project</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>N</kbd></span></td></tr>
+      <tr><td>Open</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>O</kbd></span></td></tr>
+      <tr><td>Save</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>S</kbd></span></td></tr>
+      <tr><td>Save As</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span></td></tr>
+      <tr><td>Export</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>E</kbd></span></td></tr>
+    </tbody>
+  </table></div>
+  <p>In the Script FX editor, <kbd>Tab</kbd> inserts two spaces, <span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Enter</kbd></span> applies the script, and <kbd>Esc</kbd> closes it.</p>
+</section>
+
+<section id="settings">
+  <h2 class="anchor"><a class="hash" href="#settings" aria-hidden="true">#</a>Settings</h2>
+  <p>Open Settings from the header.</p>
+  <ul>
+    <li><strong>Keyboard shortcuts</strong>: click a shortcut and press the new key combination. If it was already in use, the other action is unbound and Velox tells you which. You can reset everything to the defaults.</li>
+    <li><strong>Templates folder</strong>: a folder of <code>.js</code>, <code>.mjs</code> or <code>.txt</code> files that appear under <strong>My templates</strong> in the Script FX editor. The file name becomes the template name.</li>
+  </ul>
+</section>
+
+<section id="troubleshooting">
+  <h2 class="anchor"><a class="hash" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
+  <h4>macOS says Velox is damaged or can't be opened</h4>
+  <p>Run <code>xattr -cr "/Applications/Velox Editor.app"</code> in Terminal, then open it again. See <a href="#install">Installation</a>.</p>
+  <h4>Subtitle generation fails to download the model</h4>
+  <p>Check your connection and try again. If your network blocks the download, get <code>ggml-tiny.bin</code> from the <a href="https://huggingface.co/ggerganov/whisper.cpp/tree/main" rel="noopener">whisper.cpp model repository</a> and place it in Velox's app data folder (the error message shows the exact path).</p>
+  <h4>A clip shows a black or frozen preview</h4>
+  <p>Some formats need a preview-friendly copy, which Velox makes on import. Wait for the import to finish; if it persists, re-import the file. Exports always read the original file.</p>
+  <h4>Export is slower than expected</h4>
+  <p>Hardware encoding is used for MP4 and MOV only. WebM, very high bitrates and long Script FX clips encode on the CPU. Lowering the quality preset or frame rate also helps.</p>
+  <h4>A Script FX clip renders blank</h4>
+  <p>Syntax errors are caught when you press Apply. If a script throws while running, that frame is left blank rather than stopping the export, so check your script against the <a href="scriptfx.html#rules">rules for export</a>.</p>
+  <h4>I moved my media and the project can't find it</h4>
+  <p>Projects reference files by path. Move them back, or re-import the files and replace the clips.</p>
+</section>
+
+  </article>
+</div>
+</main>
+
+<footer class="site-footer mini">
+  <div class="wrap foot-bar">
+    <span>© 2026 Velox Editor</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./">Home</a><a href="docs.html">Docs</a><a href="scriptfx.html">Script FX</a><a href="releasenotes.html">Changelog</a><a href="https://kcfresh53.gumroad.com/l/nskade?wanted=true">Buy Velox</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

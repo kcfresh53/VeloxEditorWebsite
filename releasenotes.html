@@ -1,76 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Release notes · Velox Editor</title>
-<meta name="description" content="Release notes and version history for Velox Editor, from the Alpha release to the current Beta." />
-<meta name="theme-color" content="#0a0d13" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="apple-touch-icon" href="favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<style>
-:root{--bg:#0a0d13;--bg-2:#0d1119;--panel:#12161f;--panel-2:#161b26;--line:#1e2531;--line-2:#2a3342;--text:#e8eef6;--muted:#8a97a8;--muted-2:#5f6b7c;--cyan:#45c8ef;--cyan-bright:#6dd6f5;--cyan-deep:#2aa3d4;--violet:#7c6cf0;--violet-bright:#9d8dff;--green:#4ade80;--amber:#f5c451;--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-::selection{background:rgba(69,200,239,.28)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 80% -5%,rgba(124,108,240,.14),transparent 60%),radial-gradient(900px 700px at 10% 5%,rgba(69,200,239,.12),transparent 60%),var(--bg)}
-header.nav{position:sticky;top:0;z-index:100;background:rgba(10,13,19,.82);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
-.nav-inner{max-width:1040px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
-.brand .dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;box-shadow:0 0 18px rgba(69,200,239,.5)}
-.brand .dot svg{width:12px;height:12px}
-.nav-right{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
-.nav-right a.link:hover{color:var(--text)}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--cyan);color:#04121a;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:9px;transition:all .2s var(--ease)}
-.nav-cta:hover{background:var(--cyan-bright);transform:translateY(-1px)}
-.doc-head{max-width:1040px;margin:0 auto;padding:64px 24px 8px}
-.doc-head .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
-.doc-head .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan);opacity:.7}
-.doc-head h1{font-size:clamp(34px,5.5vw,54px);font-weight:900;letter-spacing:-.03em}
-.doc-head h1 .grad{background:linear-gradient(110deg,var(--cyan-bright),var(--violet-bright) 75%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.doc-head p{color:var(--muted);max-width:680px;margin-top:16px;font-size:17px}
-.tl{max-width:1040px;margin:0 auto;padding:26px 24px 100px}
-.rel{position:relative;padding:0 0 20px 40px;border-left:2px solid var(--line);margin-left:8px}
-.rel:last-child{border-left-color:transparent}
-.rel::before{content:"";position:absolute;left:-9px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 0 4px rgba(69,200,239,.12)}
-.rel.dim::before{border-color:var(--line-2);box-shadow:none}
-.rel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.rel-head .stage{font-size:26px;font-weight:800;letter-spacing:-.01em}
-.rel-head .latest{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#04121a;background:linear-gradient(135deg,var(--cyan),var(--violet-bright));padding:3px 10px;border-radius:100px}
-.rel-head .stagetag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1px solid var(--line-2);padding:3px 10px;border-radius:100px}
-.rel-sum{color:var(--muted);font-size:15.5px;margin-bottom:20px;max-width:760px}
-.groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:760px){.groups{grid-template-columns:1fr}}
-.grp{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
-.grp.wide{grid-column:1 / -1}
-.grp h4{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);font-weight:700;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg-2)}
-.grp h4 .gd{width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--cyan),var(--violet))}
-.grp ul{list-style:none;padding:8px 18px 14px}
-.grp li{position:relative;padding:8px 0 8px 18px;font-size:14.5px;color:var(--muted);border-bottom:1px solid rgba(30,37,49,.6)}
-.grp li:last-child{border-bottom:none}
-.grp li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--line-2)}
-.grp li.feat::before{background:var(--cyan)}
-.grp li b{color:var(--text);font-weight:600}
-footer{border-top:1px solid var(--line);background:var(--bg-2)}
-.foot-in{max-width:1040px;margin:0 auto;padding:30px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
-.foot-in a:hover{color:var(--cyan)}
-.scroll-prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:200;box-shadow:0 0 10px var(--cyan)}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · Velox Editor</title>
+<meta name="description" content="Every Velox Editor release, newest first: bundled FFmpeg, smoother playback and export presets in Beta 1.2, track groups in Beta 1.1, Script FX and GPU export in Beta 1.0.">
+<link rel="canonical" href="https://www.veloxeditor.com/releasenotes.html">
+<meta name="theme-color" content="#0b0d11">
+<meta property="og:title" content="Velox Editor changelog">
+<meta property="og:image" content="https://www.veloxeditor.com/assets/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-<div class="scroll-prog" id="scrollProg"></div>
-<header class="nav"><div class="nav-inner"><a href="index.html" class="brand"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4l14 8L6 20V4z" fill="#04121a"/></svg></span>VELOX</a><div class="nav-right"><a class="link" href="index.html">Home</a><a class="link" href="docs.html">Docs</a><a class="nav-cta" href="https://kcfresh53.gumroad.com/l/nskade?wanted=true"><svg viewBox="0 0 24 24" fill="none" width="15" height="15"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="#04121a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Buy for $20</a></div></div></header>
-<div class="doc-head"><span class="eyebrow">Changelog</span><h1>Release <span class="grad">notes</span></h1><p>Every build of Velox Editor, newest first, grouped by what changed.</p></div>
-<div class="tl"><div class="rel"><div class="rel-head"><span class="stage">Beta 1.1</span><span class="latest">Latest</span><span class="stagetag">Current release</span></div><p class="rel-sum">Track groups for timeline organization, multi-select for batch operations, customizable keyboard shortcuts, a system font picker, and export fixes.</p><div class="groups"><div class="grp"><h4><span class="gd"></span>Track Groups</h4><ul><li class="feat"><b>Track groups</b>: organize tracks into collapsible groups for cleaner timeline management</li></ul></div><div class="grp"><h4><span class="gd"></span>Multi-Select</h4><ul><li class="feat"><b>Multi-select</b>: select multiple clips at once for batch operations</li></ul></div><div class="grp"><h4><span class="gd"></span>Remappable Keybinds</h4><ul><li class="feat"><b>Customizable keyboard shortcuts</b>: remap keybinds to your preference</li></ul></div><div class="grp"><h4><span class="gd"></span>System Font Picker</h4><ul><li class="feat"><b>System font picker</b>: browse and use fonts installed on your system directly in the editor</li></ul></div><div class="grp wide"><h4><span class="gd"></span>Export Fixes</h4><ul><li>Fixed text exports when a zoom transition is applied</li><li>Fixed font rendering on export</li><li>Fixed font underline not rendering correctly on export</li></ul></div></div></div><div class="rel dim"><div class="rel-head"><span class="stage">Beta 1.0</span><span class="stagetag">Previous</span></div><p class="rel-sum">Scriptable clips, GPU-accelerated export, auto subtitles, effect keyframing, a font manager, and a large batch of export and editor fixes.</p><div class="groups"><div class="grp"><h4><span class="gd"></span>Scriptable Clips</h4><ul><li class="feat"><b>Scriptable Clips</b>: clips can now be scripted for advanced automation workflows</li></ul></div><div class="grp"><h4><span class="gd"></span>GPU Accelerated Export</h4><ul><li class="feat"><b>GPU-accelerated encoding</b>: auto-detects and uses hardware encoders (VideoToolbox on macOS, NVENC on NVIDIA, VA-API on Linux, QSV on Intel, AMF on AMD) with automatic fallback to CPU</li><li>Export time display now shows formatted time (e.g. 1:23) for exports past 60 seconds</li></ul></div><div class="grp"><h4><span class="gd"></span>Cross-Platform Builds</h4><ul><li class="feat"><b>Windows fixes</b>: resolved command line window popup on launch; fixed color filter rendering on Windows builds</li><li class="feat"><b>macOS fixes</b>: fixed CI builds with correct deployment target for whisper-rs; FFmpeg sidecar now resolves correctly on macOS</li><li>Platform-agnostic FFmpeg warning message</li><li>CI/CD pipeline via GitHub Actions for automated builds</li></ul></div><div class="grp"><h4><span class="gd"></span>Auto Subtitles</h4><ul><li class="feat"><b>Auto subtitle generation</b>: Whisper-based speech-to-text transcription for automatic subtitle creation</li></ul></div><div class="grp"><h4><span class="gd"></span>Effect Keyframing</h4><ul><li class="feat"><b>Effect keyframes</b>: keyframe animation now applies to effects (color filters, transforms) and works through the exporter</li><li>Keyframe editor bezier handles fixed and visible again</li></ul></div><div class="grp"><h4><span class="gd"></span>Font System</h4><ul><li class="feat"><b>Font management</b>: new font manager modal for browsing and selecting fonts</li><li>Font rendering improvements: fixed italics rendering, updated font renderer for export accuracy</li></ul></div><div class="grp"><h4><span class="gd"></span>Transitions &amp; Editing</h4><ul><li class="feat"><b>Transition length adjustments</b>: manually control the duration of transitions between clips</li><li>Fixed drag-and-drop bugs for in-between clip transitions</li><li>Replaced mute icon with hide icon on non-audio tracks</li><li>Updated clip snapping behavior and scrubber length</li></ul></div><div class="grp"><h4><span class="gd"></span>Color Correction</h4><ul><li class="feat"><b>Color filters</b>: temperature, tint, brightness, contrast, saturation, highlights, and shadows with live preview in editor</li></ul></div><div class="grp wide"><h4><span class="gd"></span>Core Export Engine</h4><ul><li>Switched rendering system for improved reliability</li><li>Fixed alpha smearing in exports</li><li>Fixed animated scaling issues (black background artifact)</li><li>Fixed video exports when using JPEG images</li><li>Fixed invisible clips on export when audio was split</li><li>Fixed crop export issues alongside bezier curve editing improvements</li><li>Fixed video aspect ratio rendering</li></ul></div><div class="grp wide"><h4><span class="gd"></span>Editor UX</h4><ul><li class="feat"><b>Source media deletion</b>: delete imported media via right-click context menu</li><li class="feat"><b>Detach audio</b>: separate audio from video clips</li><li>Updated add track popup to render above track stack (z-order fix)</li><li>Updated transform handle scaling to match actual media scale</li><li>Removed transform handles from text clips (not applicable)</li><li>Fixed favicon warning and accessibility (a11y) warnings</li><li>Timeline ruler scrubber bug fixed</li></ul></div><div class="grp"><h4><span class="gd"></span>UI &amp; Branding</h4><ul><li>Updated application logo and icon</li></ul></div></div></div><div class="rel dim"><div class="rel-head"><span class="stage">Alpha</span><span class="stagetag">Previous</span></div><p class="rel-sum">The first release, establishing the core editor: a multi-track timeline, transforms and keyframes, chroma key, transitions, motion tracking, and export.</p><div class="groups"><div class="grp wide"><h4><span class="gd"></span>Initial Release</h4><ul><li>Multi-track timeline (video, audio, image, text tracks) with drag-and-drop</li><li>Media import via ffprobe with auto-transcoding of incompatible pixel formats</li><li>Real-time playback with frame-accurate seeking and keyboard shortcuts</li><li>Transform controls: position, scale, rotation, opacity with per-property keyframe animation and cubic-bezier easing</li><li>Chroma key (green/blue screen) with similarity, smoothness, and spill suppression</li><li>Non-destructive per-edge crop</li><li>Transitions: fade, slide, zoom, wipe with directional control</li><li>Visual cubic-bezier fade editor for fade-in/fade-out curves</li><li>Text/titles with font family, bold/italic/underline, alignment, bounding box</li><li>Motion tracking via SSD template matching for position keyframes</li><li>Export to MP4, WebM, MOV with configurable resolution, frame rate, and bitrate</li><li>Full undo/redo project state history</li><li>Keyboard shortcuts for tool switching and playback</li><li>Project save/open with autosave recovery</li></ul></div></div></div></div>
-<footer><div class="foot-in"><span>© 2026 Velox Editor. All rights reserved.</span><span><a href="index.html">Home</a> &nbsp; · &nbsp; <a href="docs.html">Documentation</a></span></div></footer>
-<script>
-const prog=document.getElementById("scrollProg");
-addEventListener("scroll",function(){var hh=document.documentElement.scrollHeight-innerHeight;prog.style.width=(hh>0?scrollY/hh*100:0)+"%";},{passive:true});
-</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="Velox Editor home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181b21"/><circle cx="16" cy="16" r="10" fill="#0c0e12" stroke="#2b303a"/><path d="M13.75 11.5v9l7.25-4.5z" fill="#22a8e6" stroke="#22a8e6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      Velox Editor
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="docs.html">Docs</a>
+      <a href="scriptfx.html">Script FX</a>
+      <a href="releasenotes.html" aria-current="page">Changelog</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://kcfresh53.gumroad.com/l/nskade?wanted=true">
+      <svg class="i" aria-hidden="true"><use href="assets/icons.svg#cart"/></svg>Buy · $20
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
+      <svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <h1>Changelog</h1>
+    <p>Every Velox Editor release, newest first.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<article class="release" id="beta-1-2">
+  <div class="release-side">
+    <h2>Beta 1.2</h2>
+    <time datetime="2026-09">September 2026</time>
+    <span class="badge latest">Latest</span>
+  </div>
+  <div class="release-body">
+    <p>FFmpeg is now built in, playback is smooth across cuts, and long timelines stay fast. Export gains resolution and quality presets, and a batch of export fixes makes renders match the preview more closely.</p>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Installation</h3>
+    <ul>
+      <li><strong>FFmpeg is bundled.</strong> Velox ships its own FFmpeg and FFprobe, so you no longer need to install FFmpeg or add it to your PATH.</li>
+      <li>macOS builds now require macOS 11 Big Sur or later.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Playback</h3>
+    <ul>
+      <li><strong>Seamless preview across cuts.</strong> Video is decoded with WebCodecs and buffered around the playhead, so moving from one clip to the next no longer hitches, and scrubbing lands on the exact frame.</li>
+      <li>Scrubbing no longer floods the decoder with seeks, which fixes stale frames that never caught up to the playhead.</li>
+      <li>Less stutter on long media during normal playback.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#timeline"/></svg>Timeline</h3>
+    <ul>
+      <li><strong>Real audio waveforms</strong> on audio clips, replacing the decorative pattern.</li>
+      <li><strong>Logarithmic zoom</strong> that stays precise from hours down to single frames, anchored on the pointer, plus a <strong>Fit</strong> button to show the whole project.</li>
+      <li>Long projects stay responsive: only the visible part of the timeline is drawn, and dragging and trimming clips is smoother.</li>
+      <li>Track mute and lock buttons now show their current state, and failed track changes are reported instead of silently ignored.</li>
+      <li>Faster startup: the project is no longer loaded twice on launch.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#export"/></svg>Export</h3>
+    <ul>
+      <li><strong>Resolution presets</strong> from 4K to 480p and square, with a rotate button for portrait video.</li>
+      <li><strong>Quality presets</strong> (Low, Medium, High) that scale the bitrate to the resolution and frame rate.</li>
+      <li>New frame rates: 50, 59.94 and 120 fps.</li>
+      <li>The editor canvas now follows the export size, so the preview matches the output's aspect ratio.</li>
+      <li>Animated contrast and saturation now appear in exports.</li>
+      <li>Transparent PNG, WebP, TIFF and TGA images keep their transparency instead of rendering black.</li>
+      <li>Fixed GIF image layers, and made the exporter more robust overall.</li>
+      <li>Faster Script FX rendering during export.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sliders"/></svg>Effects</h3>
+    <ul>
+      <li>Colour filters now run on the GPU, removing the hitch when a filtered clip reaches the playhead.</li>
+      <li>Chroma-keyed clips now scale like other layers instead of stretching to fill the frame.</li>
+      <li>Fixed the motion tracker preview hanging on "Loading preview…" on Windows.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="release" id="beta-1-1">
+  <div class="release-side">
+    <h2>Beta 1.1</h2>
+    <time datetime="2026-07">July 2026</time>
+    <span class="badge old">Previous</span>
+  </div>
+  <div class="release-body">
+    <p>Track groups, multi-select, remappable shortcuts, a system font picker and text export fixes.</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>New</h3>
+    <ul>
+      <li><strong>Track groups</strong>: organise tracks into collapsible, named groups.</li>
+      <li><strong>Multi-select</strong>: Shift-click to select several clips at once.</li>
+      <li><strong>Remappable shortcuts</strong>: change any editor shortcut in Settings.</li>
+      <li><strong>System font picker</strong>: use any font installed on your computer.</li>
+    </ul>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#export"/></svg>Fixes</h3>
+    <ul>
+      <li>Text now exports correctly when a zoom transition is applied.</li>
+      <li>Fixed font rendering and underlines in exports.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="release" id="beta-1-0">
+  <div class="release-side">
+    <h2>Beta 1.0</h2>
+    <time datetime="2026-07">July 2026</time>
+    <span class="badge old">Previous</span>
+  </div>
+  <div class="release-body">
+    <p>Script FX, GPU-accelerated export, auto subtitles, effect keyframes, colour filters, a font manager and a large batch of export and editor fixes.</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>New</h3>
+    <ul>
+      <li><strong>Script FX</strong>: clips that draw programmable overlays in JavaScript.</li>
+      <li><strong>GPU-accelerated export</strong> with VideoToolbox, NVENC, VA-API, Quick Sync and AMF, falling back to the CPU automatically.</li>
+      <li><strong>Auto subtitles</strong> with Whisper speech-to-text.</li>
+      <li><strong>Effect keyframes</strong>: animate colour filters and transforms, rendered by the exporter too.</li>
+      <li><strong>Colour filters</strong>: temperature, tint, brightness, contrast, saturation, highlights and shadows with a live preview.</li>
+      <li><strong>Font manager</strong> for browsing and choosing fonts.</li>
+      <li><strong>Transition length</strong> can be set by hand.</li>
+      <li><strong>Detach audio</strong> from video clips, and <strong>delete source media</strong> from the Media panel.</li>
+      <li>Export progress shows elapsed time as minutes and seconds.</li>
+    </ul>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#export"/></svg>Fixes</h3>
+    <ul>
+      <li>New rendering system for more reliable exports.</li>
+      <li>Fixed alpha smearing, black backgrounds on animated scaling, invisible clips after splitting audio, and wrong aspect ratios in exports.</li>
+      <li>Fixed exports that used JPEG images, and crop exports.</li>
+      <li>Fixed italics rendering, keyframe bezier handles, and drag-and-drop of transitions between clips.</li>
+      <li>Windows: no more console window on launch, and colour filters render correctly.</li>
+      <li>Updated clip snapping, transform handles that match the media's scale, and a hide icon (instead of mute) on non-audio tracks.</li>
+      <li>New application icon.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="release" id="alpha">
+  <div class="release-side">
+    <h2>Alpha</h2>
+    <time datetime="2026-04">April 2026</time>
+    <span class="badge old">First release</span>
+  </div>
+  <div class="release-body">
+    <p>The first release, establishing the core editor.</p>
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Included</h3>
+    <ul>
+      <li>Multi-track timeline with video, audio, image and text tracks and drag-and-drop.</li>
+      <li>Media import through FFprobe, with automatic conversion of formats the preview can't play.</li>
+      <li>Real-time preview with frame-accurate seeking and keyboard shortcuts.</li>
+      <li>Position, scale, rotation and opacity with per-property keyframes and cubic-bezier easing.</li>
+      <li>Chroma key, non-destructive crop, and fade, slide, zoom and wipe transitions.</li>
+      <li>A visual curve editor for fade-ins and fade-outs.</li>
+      <li>Text and titles with font, style, alignment and a text box.</li>
+      <li>Motion tracking that writes position keyframes.</li>
+      <li>Export to MP4, WebM and MOV with custom resolution, frame rate and bitrate.</li>
+      <li>Undo and redo, project files, and autosave recovery.</li>
+    </ul>
+  </div>
+</article>
+
+</div>
+</main>
+
+<footer class="site-footer mini">
+  <div class="wrap foot-bar">
+    <span>© 2026 Velox Editor</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./">Home</a><a href="docs.html">Docs</a><a href="scriptfx.html">Script FX</a><a href="releasenotes.html">Changelog</a><a href="https://kcfresh53.gumroad.com/l/nskade?wanted=true">Buy Velox</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

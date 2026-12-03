@@ -1,0 +1,42 @@
+# Pulls the latest ratings and reviews from the Velox Editor Gumroad page into
+# reviews.json, which the homepage reads. Commits only when something changed,
+# and the push redeploys GitHub Pages.
+name: Sync Gumroad reviews
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # every 3 hours
+  workflow_dispatch:          # "Run workflow" button for an immediate refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-reviews
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch reviews from Gumroad
+        run: node scripts/fetch-reviews.mjs reviews.json
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- reviews.json; then
+            echo "Reviews unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reviews.json
+          git commit -m "Update Gumroad reviews"
+          git push
