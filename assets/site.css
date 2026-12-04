@@ -160,7 +160,7 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--border-strong);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 24px 60px -24px rgba(0, 0, 0, .8);
 }
-.shot img { width: 100%; aspect-ratio: 1988 / 1201; object-fit: cover; }
+.shot img { width: 100%; aspect-ratio: 3024 / 1828; object-fit: cover; }
 .hero .shot { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
 figure.shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); background: var(--bg-raised); }
 
