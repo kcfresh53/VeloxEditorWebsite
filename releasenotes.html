@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog · Velox Editor</title>
-<meta name="description" content="Every Velox Editor release, newest first: bundled FFmpeg, smoother playback and export presets in Beta 1.2, track groups in Beta 1.1, Script FX and GPU export in Beta 1.0.">
+<meta name="description" content="Every Velox Editor release, newest first: dockable panels, themes and new Linux packages in Beta 1.3, bundled FFmpeg, smoother playback and export presets in Beta 1.2, track groups in Beta 1.1, Script FX and GPU export in Beta 1.0.">
 <link rel="canonical" href="https://www.veloxeditor.com/releasenotes.html">
 <meta name="theme-color" content="#0b0d11">
 <meta property="og:title" content="Velox Editor changelog">
 <meta property="og:image" content="https://www.veloxeditor.com/assets/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
@@ -24,7 +25,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="./" aria-label="Velox Editor home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181b21"/><circle cx="16" cy="16" r="10" fill="#0c0e12" stroke="#2b303a"/><path d="M13.75 11.5v9l7.25-4.5z" fill="#22a8e6" stroke="#22a8e6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#313132"/><stop offset="1" stop-color="#141414"/></linearGradient><linearGradient id="vl-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a6da"/><stop offset="1" stop-color="#0a7099"/></linearGradient></defs><rect width="32" height="32" rx="7.2" fill="url(#vl-b)"/><circle cx="16" cy="16" r="7.3" fill="#171b22" stroke="#55585d" stroke-width=".5"/><path d="M14.3 13.1v5.8l4.9-2.9z" fill="url(#vl-p)" stroke="url(#vl-p)" stroke-width=".6" stroke-linejoin="round"/></svg>
       Velox Editor
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Main">
@@ -52,11 +53,71 @@
 
 <div class="wrap">
 
+<article class="release" id="beta-1-3">
+  <div class="release-side">
+    <h2>Beta 1.3</h2>
+    <time datetime="2026-12">December 2026</time>
+    <span class="badge latest">Latest</span>
+  </div>
+  <div class="release-body">
+    <p>A workspace you can arrange and restyle, redesigned Settings, native packages for most Linux distributions, a notarized macOS build, and a long list of editing and export fixes.</p>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg>Workspace and appearance</h3>
+    <ul>
+      <li><strong>Dockable panels.</strong> Drag a panel's tab to the left, centre, right or bottom of the window, or right-click the tab to move it. Resize areas with the splitters between them. Velox remembers your layout, and <strong>Reset layout</strong> in Settings restores the original.</li>
+      <li><strong>Themes and accents.</strong> Choose from four themes (Slate, Midnight, Graphite and Black) and eight accent colours, or pick a custom accent. You can also set the interface size, density, corner style and reduced motion.</li>
+      <li><strong>Redesigned Settings</strong>, organised into General, Appearance, Keyboard, Export, Media &amp; Storage and About.</li>
+      <li>The interface font is now bundled, so the app looks the same offline.</li>
+      <li>Header tooltips show your own shortcuts, including ones you've remapped.</li>
+      <li>Context menus stay on screen near the bottom of the window and scroll when they are long.</li>
+      <li>Click a notification to dismiss it. Importing several files now shows one summary instead of one notification per file.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#timeline"/></svg>Editing</h3>
+    <ul>
+      <li><strong>Split at playhead</strong> now has a shortcut, <kbd>S</kbd>. It splits the selected clips, or every clip under the playhead when nothing is selected.</li>
+      <li><strong>Add to Timeline at Playhead</strong> in the Media panel's right-click menu.</li>
+      <li>Every clip edit is a single undo step, and Duplicate never places a copy on top of another clip.</li>
+      <li>Clip colour labels are saved with the project.</li>
+      <li>Velox asks before New, Open or Quit would discard unsaved changes. You can turn this off in Settings.</li>
+      <li>Deleting clips on a locked track tells you they were skipped.</li>
+      <li>The seek bar responds to the arrow keys, Home and End again.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg>Import and media</h3>
+    <ul>
+      <li>New import formats: M4V, MTS and M2TS video; M4A, OGA and Opus audio; APNG, BMP and TIFF images.</li>
+      <li>Thumbnails for every supported format. Missing thumbnails are rebuilt when you open a project.</li>
+      <li>The Media panel shows how many files are left while a batch imports.</li>
+      <li><strong>Media &amp; Storage</strong> settings show the size of the preview cache, with a button to open its folder.</li>
+      <li>Settings → About lists which formats your system can preview, has a button to copy diagnostics, and gives the command to install any missing preview codecs.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#export"/></svg>Export</h3>
+    <ul>
+      <li>Animated GIF, APNG and WebP images play in exports instead of freezing on the first frame.</li>
+      <li>Chroma key in exports now matches the preview exactly.</li>
+      <li>Rotated phone footage exports the right way up, and exports are tagged BT.709 so colours look consistent across players.</li>
+      <li>Fixed the zoom transition failing to export with newer FFmpeg builds.</li>
+      <li>Set your default export format and quality in Settings.</li>
+    </ul>
+
+    <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Installation and platforms</h3>
+    <ul>
+      <li><strong>macOS builds are signed and notarized</strong>, so they open without any Terminal workaround.</li>
+      <li><strong>New Linux packages:</strong> an <code>.rpm</code> for Fedora and openSUSE, and a Flatpak for Bazzite, Silverblue and other image-based systems. They join the <code>.deb</code> and the AppImage.</li>
+      <li>The AppImage now starts on current Fedora and Arch, where it used to crash with an EGL error.</li>
+      <li>Fixed thumbnails and preview copies not loading on Linux.</li>
+      <li>Wayland display fixes for WebKitGTK.</li>
+    </ul>
+  </div>
+</article>
+
 <article class="release" id="beta-1-2">
   <div class="release-side">
     <h2>Beta 1.2</h2>
     <time datetime="2026-09">September 2026</time>
-    <span class="badge latest">Latest</span>
+    <span class="badge old">Previous</span>
   </div>
   <div class="release-body">
     <p>FFmpeg is now built in, playback is smooth across cuts, and long timelines stay fast. Export gains resolution and quality presets, and a batch of export fixes makes renders match the preview more closely.</p>

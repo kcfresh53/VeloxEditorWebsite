@@ -9,8 +9,9 @@
 <meta name="theme-color" content="#0b0d11">
 <meta property="og:title" content="Velox Editor documentation">
 <meta property="og:image" content="https://www.veloxeditor.com/assets/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
@@ -24,7 +25,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="./" aria-label="Velox Editor home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181b21"/><circle cx="16" cy="16" r="10" fill="#0c0e12" stroke="#2b303a"/><path d="M13.75 11.5v9l7.25-4.5z" fill="#22a8e6" stroke="#22a8e6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#313132"/><stop offset="1" stop-color="#141414"/></linearGradient><linearGradient id="vl-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a6da"/><stop offset="1" stop-color="#0a7099"/></linearGradient></defs><rect width="32" height="32" rx="7.2" fill="url(#vl-b)"/><circle cx="16" cy="16" r="7.3" fill="#171b22" stroke="#55585d" stroke-width=".5"/><path d="M14.3 13.1v5.8l4.9-2.9z" fill="url(#vl-p)" stroke="url(#vl-p)" stroke-width=".6" stroke-linejoin="round"/></svg>
       Velox Editor
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Main">
@@ -47,7 +48,7 @@
   <div class="wrap">
     <h1>Documentation</h1>
     <p>How to install Velox Editor and use every part of it, from your first import to a finished export.</p>
-    <div class="meta"><span>Covers Beta 1.2</span><span>Updated December 2026</span></div>
+    <div class="meta"><span>Covers Beta 1.3</span><span>Updated December 2026</span></div>
   </div>
 </div>
 
@@ -110,9 +111,7 @@
       <ol class="steps">
         <li><strong>Download the right build.</strong><p>Choose Apple Silicon for M-series Macs and Intel for older Macs. If you are not sure, open the Apple menu and choose About This Mac: a "Chip" line means Apple Silicon.</p></li>
         <li><strong>Move it to Applications.</strong><p>Open the disk image and drag Velox Editor into your Applications folder.</p></li>
-        <li><strong>Allow it to open.</strong><p>Velox is distributed outside the App Store, so Gatekeeper may say the app is damaged or cannot be checked. Run this once in Terminal, then open the app normally:</p>
-          <div class="codeblock"><div class="bar"><span>Terminal</span><button class="copy-btn" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre>xattr -cr "/Applications/Velox Editor.app"</pre></div>
-        </li>
+        <li><strong>Open it.</strong><p>Velox is signed and notarized by Apple, so it opens like any other app. The first time, macOS asks you to confirm that you want to open an app downloaded from the internet.</p></li>
       </ol>
     </div>
     <div class="tabpanel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
@@ -123,13 +122,32 @@
       </ol>
     </div>
     <div class="tabpanel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
-      <p>Use the AppImage on any distribution, or the <code>.deb</code> package on Debian and Ubuntu.</p>
-      <div class="codeblock"><div class="bar"><span>bash</span><button class="copy-btn" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre># AppImage
-chmod +x Velox*.AppImage
-./Velox*.AppImage
+      <p>Pick the package for your distribution. Velox always exports with its own bundled FFmpeg; the codec package in each command only lets the <em>preview</em> play every format directly.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Distribution</th><th>Package</th></tr></thead>
+        <tbody>
+          <tr><td>Ubuntu 22.04+, Debian 12+, Mint, Pop!_OS</td><td><code>.deb</code></td></tr>
+          <tr><td>Fedora 41+, openSUSE Tumbleweed</td><td><code>.rpm</code></td></tr>
+          <tr><td>Bazzite, Silverblue, Kinoite, Bluefin, Aurora</td><td>Flatpak</td></tr>
+          <tr><td>Arch and anything else</td><td>AppImage</td></tr>
+        </tbody>
+      </table></div>
+      <div class="codeblock"><div class="bar"><span>bash</span><button class="copy-btn" type="button"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre># Debian / Ubuntu
+sudo apt install ./velox-editor*.deb gstreamer1.0-libav
 
-# or the Debian / Ubuntu package
-sudo apt install ./Velox*.deb</pre></div>
+# Fedora
+sudo dnf install ./velox-editor*.rpm gstreamer1-plugin-libav
+
+# openSUSE (gstreamer-plugins-libav comes from Packman)
+sudo zypper install ./velox-editor*.rpm
+
+# Flatpak (needs Flathub set up)
+flatpak install --user ./velox-editor*.flatpak
+
+# AppImage
+chmod +x velox-editor*.AppImage
+./velox-editor*.AppImage</pre></div>
+      <p>If a preview codec is missing, Velox converts the file to a playable preview copy on import and shows the exact install command for your system. <strong>Settings → About</strong> lists what your system can play.</p>
     </div>
   </div>
 
@@ -162,6 +180,8 @@ sudo apt install ./Velox*.deb</pre></div>
     <li><strong>Media and Transitions</strong> (right): your imported files, and the transitions you can drag onto clips.</li>
     <li><strong>Timeline</strong> (bottom): tracks, the ruler and playhead, snapping, zoom and track groups.</li>
   </ul>
+  <h3>Arrange the panels</h3>
+  <p>Drag a panel's tab to the left, centre, right or bottom of the window to dock it there, or right-click the tab to move it. Drag the splitters between areas to resize them. Velox remembers your layout; <strong>Settings → General → Reset layout</strong> restores the original arrangement.</p>
 </section>
 
 <section id="projects">
@@ -169,7 +189,8 @@ sudo apt install ./Velox*.deb</pre></div>
   <p>Projects are saved as <code>.velox</code> files. A project stores references to your media, not copies of it, so keep source files where they are or relink by re-importing them.</p>
   <ul>
     <li><strong>Autosave</strong>: every change is written to an autosave file in the app's data folder. If Velox closes unexpectedly, your last state is restored the next time you open it.</li>
-    <li><strong>Undo</strong>: Velox keeps 50 steps of undo and redo history.</li>
+    <li><strong>Undo</strong>: Velox keeps 50 steps of undo and redo history. Each clip edit is one step.</li>
+    <li><strong>Unsaved changes</strong>: Velox asks before New, Open or Quit would discard edits. You can turn this off in Settings.</li>
     <li><strong>Save As</strong> writes a copy under a new name. Open accepts <code>.velox</code> and <code>.json</code> project files.</li>
   </ul>
 </section>
@@ -180,13 +201,13 @@ sudo apt install ./Velox*.deb</pre></div>
   <div class="table-wrap"><table>
     <thead><tr><th>Type</th><th>Formats</th></tr></thead>
     <tbody>
-      <tr><td>Video</td><td>MP4, MOV, WebM, MKV, AVI</td></tr>
-      <tr><td>Audio</td><td>MP3, WAV, AAC, OGG, FLAC</td></tr>
-      <tr><td>Images</td><td>PNG, JPEG, GIF, WebP</td></tr>
+      <tr><td>Video</td><td>MP4, M4V, MOV, WebM, MKV, AVI, MTS, M2TS</td></tr>
+      <tr><td>Audio</td><td>MP3, WAV, AAC, M4A, OGG, OGA, Opus, FLAC</td></tr>
+      <tr><td>Images</td><td>PNG, JPEG, GIF, APNG, WebP, BMP, TIFF</td></tr>
     </tbody>
   </table></div>
-  <p>Video that the preview cannot decode directly (for example full-range <code>yuvj420p</code> or 10-bit footage) is converted to a preview-friendly copy automatically. Your export always reads the original file.</p>
-  <p>To remove a file from the project, right-click it in the Media panel and choose <strong>Delete</strong>. This removes it from the project only, never from your disk.</p>
+  <p>Animated GIF, APNG and WebP images play on the timeline and in exports. Media your system cannot preview directly (for example HEVC on Windows or MKV on macOS) is converted to a preview copy automatically. Your export always reads the original file, at full quality. Preview copies and thumbnails live in the media cache; see <a href="#settings">Settings</a>.</p>
+  <p>Right-click a file in the Media panel and choose <strong>Add to Timeline at Playhead</strong> to drop it in without dragging. To remove a file from the project, choose <strong>Delete</strong>. This removes it from the project only, never from your disk.</p>
 </section>
 
 <section id="timeline">
@@ -218,14 +239,14 @@ sudo apt install ./Velox*.deb</pre></div>
   <ul>
     <li><strong>Move</strong>: drag a clip along its track or onto another track of the same kind.</li>
     <li><strong>Trim</strong>: drag either edge of a clip.</li>
-    <li><strong>Split</strong>: click with the Razor tool (<kbd>C</kbd>), or right-click and choose <strong>Split at Playhead</strong>.</li>
+    <li><strong>Split</strong>: click with the Razor tool (<kbd>C</kbd>), or press <kbd>S</kbd> to split at the playhead. <kbd>S</kbd> splits the selected clips, or every clip under the playhead when nothing is selected. <strong>Split at Playhead</strong> is also in the right-click menu.</li>
     <li><strong>Select several</strong>: Shift-click clips to add or remove them from the selection.</li>
     <li><strong>Delete</strong>: select a clip and press <kbd>Delete</kbd> or <kbd>Backspace</kbd>, or choose <strong>Remove Clip</strong>.</li>
   </ul>
   <p>The clip context menu also has:</p>
   <ul>
     <li><strong>Speed</strong>: 0.25×, 0.5×, 0.75×, 1×, 1.25×, 1.5× or 2×.</li>
-    <li><strong>Mute Clip</strong>, <strong>Duplicate</strong>, and <strong>Detach Audio</strong> (video clips) to split the sound onto its own audio clip.</li>
+    <li><strong>Mute Clip</strong>, <strong>Duplicate</strong> (the copy goes into the next free space), and <strong>Detach Audio</strong> (video clips) to split the sound onto its own audio clip.</li>
     <li><strong>Color: Red, Green or Blue</strong> labels to organise busy timelines, and <strong>Clear Color</strong>.</li>
   </ul>
   <p>Audio clips draw the real waveform of their source file, which makes it easy to cut on beats and dialogue.</p>
@@ -378,6 +399,7 @@ sudo apt install ./Velox*.deb</pre></div>
       <tr><td>Auto subtitles</td><td><kbd>U</kbd></td></tr>
       <tr><td>Zoom in / out</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>=</kbd> <kbd>⌘</kbd><span class="plus">+</span><kbd>-</kbd></span></td></tr>
       <tr><td>Zoom around the pointer</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span>scroll</span></td></tr>
+      <tr><td>Split at playhead</td><td><kbd>S</kbd></td></tr>
       <tr><td>Delete selected clip</td><td><span class="keys"><kbd>Delete</kbd> <kbd>Backspace</kbd></span></td></tr>
       <tr><td>Undo</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Z</kbd></span></td></tr>
       <tr><td>Redo</td><td><span class="keys"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd></span></td></tr>
@@ -393,17 +415,26 @@ sudo apt install ./Velox*.deb</pre></div>
 
 <section id="settings">
   <h2 class="anchor"><a class="hash" href="#settings" aria-hidden="true">#</a>Settings</h2>
-  <p>Open Settings from the header.</p>
-  <ul>
-    <li><strong>Keyboard shortcuts</strong>: click a shortcut and press the new key combination. If it was already in use, the other action is unbound and Velox tells you which. You can reset everything to the defaults.</li>
-    <li><strong>Templates folder</strong>: a folder of <code>.js</code>, <code>.mjs</code> or <code>.txt</code> files that appear under <strong>My templates</strong> in the Script FX editor. The file name becomes the template name.</li>
-  </ul>
+  <p>Open Settings from the header. <strong>Restore defaults</strong> restores every appearance, general and export setting to its default.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Category</th><th>What it controls</th></tr></thead>
+    <tbody>
+      <tr><td>General</td><td>Snap by default, the unsaved-changes warning, and <strong>Reset layout</strong> for the docked panels.</td></tr>
+      <tr><td>Appearance</td><td>Theme (Slate, Midnight, Graphite or Black), accent colour (eight presets or a custom colour), interface size, density, corner style and reduce motion. Reduce motion follows your system setting by default.</td></tr>
+      <tr><td>Keyboard</td><td>Click a shortcut and press the new key combination. If it was already in use, the other action is unbound and Velox tells you which. You can reset everything to the defaults.</td></tr>
+      <tr><td>Export</td><td>The format and quality the export dialog starts with.</td></tr>
+      <tr><td>Media &amp; Storage</td><td>The size of the media cache (preview copies and thumbnails), with buttons to refresh it and show its folder. Also the Script FX <strong>templates folder</strong>: every <code>.js</code>, <code>.mjs</code> or <code>.txt</code> file in it appears under <strong>My templates</strong> in the Script FX editor.</td></tr>
+      <tr><td>About</td><td>Version and system details, the encoder in use, which formats your system can preview, the command to install any missing preview codecs, and <strong>Copy diagnostics</strong> for bug reports.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="troubleshooting">
   <h2 class="anchor"><a class="hash" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
   <h4>macOS says Velox is damaged or can't be opened</h4>
-  <p>Run <code>xattr -cr "/Applications/Velox Editor.app"</code> in Terminal, then open it again. See <a href="#install">Installation</a>.</p>
+  <p>Builds from Beta 1.3 onwards are notarized, so this means you have an older download. Download the latest build from Gumroad and replace the app in your Applications folder.</p>
+  <h4>Linux: a video previews black or Velox says codecs are missing</h4>
+  <p>Install the codec package for your distribution (see <a href="#install">Installation</a>); <strong>Settings → About</strong> shows the exact command. Exports are not affected, because they use Velox's bundled FFmpeg.</p>
   <h4>Subtitle generation fails to download the model</h4>
   <p>Check your connection and try again. If your network blocks the download, get <code>ggml-tiny.bin</code> from the <a href="https://huggingface.co/ggerganov/whisper.cpp/tree/main" rel="noopener">whisper.cpp model repository</a> and place it in Velox's app data folder (the error message shows the exact path).</p>
   <h4>A clip shows a black or frozen preview</h4>

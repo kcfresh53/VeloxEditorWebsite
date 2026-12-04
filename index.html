@@ -14,8 +14,9 @@
 <meta property="og:url" content="https://www.veloxeditor.com/">
 <meta property="og:image" content="https://www.veloxeditor.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/editor-800.avif 800w, assets/img/editor-1280.avif 1280w, assets/img/editor-1920.avif 1920w" imagesizes="(max-width: 1148px) calc(100vw - 48px), 1100px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +35,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="./" aria-label="Velox Editor home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181b21"/><circle cx="16" cy="16" r="10" fill="#0c0e12" stroke="#2b303a"/><path d="M13.75 11.5v9l7.25-4.5z" fill="#22a8e6" stroke="#22a8e6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vl-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#313132"/><stop offset="1" stop-color="#141414"/></linearGradient><linearGradient id="vl-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a6da"/><stop offset="1" stop-color="#0a7099"/></linearGradient></defs><rect width="32" height="32" rx="7.2" fill="url(#vl-b)"/><circle cx="16" cy="16" r="7.3" fill="#171b22" stroke="#55585d" stroke-width=".5"/><path d="M14.3 13.1v5.8l4.9-2.9z" fill="url(#vl-p)" stroke="url(#vl-p)" stroke-width=".6" stroke-linejoin="round"/></svg>
       Velox Editor
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Main">
@@ -57,9 +58,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <a class="hero-badge" href="releasenotes.html#beta-1-2">
-      <span class="tag">Beta 1.2</span>
-      FFmpeg built in, smoother playback, export presets
+    <a class="hero-badge" href="releasenotes.html#beta-1-3">
+      <span class="tag">Beta 1.3</span>
+      Dockable panels, themes and new Linux packages
       <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg>
     </a>
     <h1>A video editor with clips you can <em>program</em></h1>
@@ -254,13 +255,13 @@
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg></span><h3>Track groups</h3><p>Collapse related tracks into named groups and select several clips at once with Shift-click.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#waveform"/></svg></span><h3>Real waveforms</h3><p>Audio clips draw the actual waveform of their source, so you can cut on the beat.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></span><h3>Smooth zoom</h3><p>Logarithmic zoom from hours down to single frames, anchored on your pointer. Fit shows it all.</p></div>
-      <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><h3>Wide format support</h3><p>MP4, MOV, WebM, MKV, AVI, MP3, WAV, AAC, OGG, FLAC, PNG, JPEG, GIF and WebP.</p></div>
+      <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#film"/></svg></span><h3>Wide format support</h3><p>MP4, MOV, WebM, MKV, AVI and MTS video; MP3, WAV, AAC, M4A, Opus and FLAC audio; PNG, JPEG, GIF, WebP and TIFF images.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></span><h3>Seamless preview</h3><p>WebCodecs decoding keeps playback smooth across cuts and frame-accurate when scrubbing.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#type"/></svg></span><h3>Text and titles</h3><p>Any system font, bold, italic, underline, alignment and a resizable text box.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#export"/></svg></span><h3>Export presets</h3><p>4K down to 480p, square, or portrait. Quality presets scale the bitrate to your resolution.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg></span><h3>GPU encoding</h3><p>Uses your hardware encoder when one is available and falls back to the CPU automatically.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#history"/></svg></span><h3>Undo and autosave</h3><p>50 levels of undo, and every change is autosaved so a crash never costs you work.</p></div>
-      <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#keyboard"/></svg></span><h3>Your shortcuts</h3><p>Single-key tools and file shortcuts, all remappable in Settings.</p></div>
+      <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg></span><h3>Your workspace</h3><p>Dock panels where you want them, pick a theme and accent colour, and remap any shortcut.</p></div>
       <div class="feature"><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#gauge"/></svg></span><h3>Clip speed</h3><p>Play any clip from 0.25× to 2×, mute it, colour-label it or detach its audio.</p></div>
     </div>
   </div>
@@ -291,7 +292,7 @@
         <a class="btn btn-primary btn-lg" href="https://kcfresh53.gumroad.com/l/nskade?wanted=true">
           <svg class="i" aria-hidden="true"><use href="assets/icons.svg#cart"/></svg>Buy Velox for $20
         </a>
-        <p class="fine">Builds for macOS (Apple Silicon and Intel), Windows and Linux.</p>
+        <p class="fine">Builds for macOS (Apple Silicon and Intel), Windows, and Linux (.deb, .rpm, Flatpak and AppImage).</p>
       </div>
       <div class="faq">
         <details>
@@ -300,7 +301,7 @@
         </details>
         <details>
           <summary>Which systems are supported?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
-          <p>macOS 11 Big Sur or later on Apple Silicon or Intel, 64-bit Windows 10 and 11, and 64-bit Linux.</p>
+          <p>macOS 11 Big Sur or later on Apple Silicon or Intel, 64-bit Windows 10 and 11, and 64-bit Linux, with packages for Debian and Ubuntu, Fedora and openSUSE, Flatpak systems such as Bazzite and Silverblue, and an AppImage for everything else.</p>
         </details>
         <details>
           <summary>Does it need an internet connection?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg></summary>
@@ -322,7 +323,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="./">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181b21"/><circle cx="16" cy="16" r="10" fill="#0c0e12" stroke="#2b303a"/><path d="M13.75 11.5v9l7.25-4.5z" fill="#22a8e6" stroke="#22a8e6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.2" fill="url(#vl-b)"/><circle cx="16" cy="16" r="7.3" fill="#171b22" stroke="#55585d" stroke-width=".5"/><path d="M14.3 13.1v5.8l4.9-2.9z" fill="url(#vl-p)" stroke="url(#vl-p)" stroke-width=".6" stroke-linejoin="round"/></svg>
           Velox Editor
         </a>
         <p>A desktop video editor with a fast timeline, real keyframes, GPU export and clips you can program.</p>
